@@ -26,7 +26,7 @@ const CompressionTool = () => {
     formData.append('quality', quality);
 
     try {
-      const response = await axios.post('http://localhost:8080/api/compress', formData, {
+      const response = await axios.post(import.meta.env.VITE_API_URL + '/api/compress', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setResult(response.data);
